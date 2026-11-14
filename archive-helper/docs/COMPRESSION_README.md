@@ -11,7 +11,7 @@ Die vollständige Beschreibung aller Funktionen steht in [docs/features.md](../.
 ## Features
 
 - **Batch-Komprimierung** eines Quellordners (inkl. Unterordnern) in einen Zielordner, mit Fortschritt pro Datei, Gesamt-Ersparnis, Zeitschätzung und freiem Platz am Ziel. Ohne Zielordner landet jedes Ergebnis neben seinem Original.
-- **Vergleich & Verwaltung in derselben Liste**: Bereits komprimierte Videos werden beim Scan erkannt und bieten direkt Aktionen an: Original durch die komprimierte Version ersetzen, beide tauschen oder eine der beiden in den Papierkorb verschieben. Gelöscht wird nie endgültig.
+- **Vergleich & Verwaltung in derselben Liste**: Bereits komprimierte Videos werden beim Scan erkannt und bieten direkt Aktionen an: Original durch die komprimierte Version ersetzen, beide tauschen oder eine der beiden in den Papierkorb verschieben. Gelöscht wird nie endgültig, und jede dieser Aktionen lässt sich rückgängig machen und wiederholen (Menü Bearbeiten, ⌘Z / ⇧⌘Z bzw. Strg+Z / Strg+Y).
 - **Synchroner Vergleichsplayer**: Original und komprimierte Version nebeneinander, mit Schieberegler übereinander oder im Wechsel alle zwei Sekunden; gekoppelter **Mausrad-Zoom**, **Verschieben** und **Rotation**.
 - **Kompressions-Labor** („Verschiedene Kompressionen prüfen“): kodiert einen Ausschnitt mit bis zu acht Einstellungen nebeneinander, mit Größe, Hochrechnung und Einzelbildvergleich.
 - **Metadaten-Prüfung und -Viewer**: Original und Ergebnis werden Feld für Feld verglichen; fehlt etwas, steht „⚠ Metadaten?“ in der Liste, und der Viewer zeigt beide nebeneinander.
@@ -52,7 +52,11 @@ Auf der Startseite **Compress & Archive** wählen und Quell- und Zielordner setz
 ## Projektstruktur
 
 `archive-helper/archive_helper/compressor/`:
-- `gui.py`: die Seite des Tools (Ordner, Einstellungs-Drawer, Liste, Laufsteuerung, Dateiaktionen).
+- `gui.py`: die Seite des Tools (Aufbau, Ordner, Scan, Zusammenfassung); zusammengesetzt aus den drei folgenden Teilen.
+- `drawer.py`: der Einstellungs-Drawer und die gespeicherten Standard-Einstellungen.
+- `run_control.py`: Start, Pause, Stopp und was der Worker pro Video meldet.
+- `row_actions.py`: Menüs, Leiste unter der Liste, Viewer, Dateiaktionen mit Rückgängig/Wiederholen.
+- `file_actions.py`: Ersetzen, Tauschen, in den Papierkorb, jeweils mit den Schritten fürs Rückgängigmachen (ohne Widgets).
 - `model.py`: Zeilen, Tabellenmodell, Filter, Sortierung und Statustexte.
 - `workers.py`: Hintergrund-Threads für Scannen, Komprimieren, Vorschaubilder, Dauern, Einstellungen und Block-Prüfung; Übertragen der Metadaten.
 - `boxes.py`: Lesen und Schreiben von MP4/MOV-Boxen (Hersteller-Boxen, Datenspuren, Movie-Keys).

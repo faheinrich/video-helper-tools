@@ -17,8 +17,8 @@ Overview:
 
 | | Machine | Where |
 |---|---|---|
-| R | Status of a video row | Archive Helper, `compressor/gui.py`, `compressor/model.py` |
-| A | The compressor page (scanning, archiving, paused) | `compressor/gui.py` |
+| R | Status of a video row | Archive Helper, `compressor/gui.py`, `compressor/run_control.py`, `compressor/model.py` |
+| A | The compressor page (scanning, archiving, paused) | `compressor/gui.py` (scan), `compressor/run_control.py` (run) |
 | E | One encode in the worker | `compressor/workers.py` (`ArchiveWorker`) |
 | B | Background readers (previews, durations, settings, block check) | `compressor/workers.py` |
 | L | Compression lab | `compressor/lab.py` |
